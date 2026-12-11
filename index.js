@@ -22,9 +22,10 @@ client.registry
 		console.log('Logged in!');
 		client.user.setGame('Чья-то игра');
 	});
-	
 
-	client.login("NDAwNjQyMTc3ODkxNDM0NTM2.DTemsQ.BIkf_Y4Bu8YJ874cJ9K_37-nk0E");
+	const token = process.env.DISCORD_BOT_TOKEN;
+	if (!token) throw new Error('DISCORD_BOT_TOKEN is required');
+	client.login(token);
 const Discord = require('discord.js');
 const robot = new Discord.Client();
 var name1 = 'Пет';
@@ -50,7 +51,7 @@ client.on('message',(message) => {
 		console.log("Tima");
 	}
 	if(message.content.toLowerCase().indexOf(name3.toLowerCase()) >= 0 && message.author != client.user){
-		message.channel.sendMessage('Ещё один крутой парниша);
+		message.channel.sendMessage('Ещё один крутой парниша');
 		console.log("Sanya");
 	}
 	if(message.content.toLowerCase().indexOf(name4.toLowerCase()) >= 0 && message.author != client.user){
